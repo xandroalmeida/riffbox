@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22)
+project(riffbox)
+add_library(riffbox SHARED audio.cpp)
+target_compile_features(riffbox PRIVATE cxx_std_17)
+target_compile_options(riffbox PRIVATE -O3 -Wall -Wextra)
+target_link_libraries(riffbox PRIVATE aaudio)
