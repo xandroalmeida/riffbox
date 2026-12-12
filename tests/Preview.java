@@ -41,7 +41,7 @@ public class Preview {
         }
         all.save();all.translate(1056,660);art.floor(all,264,330);
         art.word(all,"RIFFBOX",132,165,40,210,art.heavy,0xffff824d,-.045f);
-        art.word(all,"14 EFEITOS    /    v1.2",132,190,13,202,art.label,0xfff2e3cb,.14f);
+        art.word(all,"14 EFEITOS    /    v1.3",132,190,13,202,art.label,0xfff2e3cb,.14f);
         all.restore();
         try(FileOutputStream f=new FileOutputStream("build/board.png")){
             sheet.compress(Bitmap.CompressFormat.PNG,100,f);

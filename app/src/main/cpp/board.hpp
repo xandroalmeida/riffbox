@@ -163,7 +163,7 @@ class Board {
     int combN[6],diffN[3];
 public:
     explicit Board(float sr):rate(sr){
-        fade=1/(.005f*sr); atk=pole(100,sr); rel=pole(2,sr);
+        fade=1/(.025f*sr); atk=pole(100,sr); rel=pole(2,sr);
         drift=pole(14,sr); dcK=pole(22,sr); sagK=pole(3,sr*4);
         bassK=pole(155,sr); brightK=pole(3100,sr*4); midK=pole(730,sr);
         flanger.init(int(sr*.012f)); chorus.init(int(sr*.05f)); echo.init(int(sr*1.1f));

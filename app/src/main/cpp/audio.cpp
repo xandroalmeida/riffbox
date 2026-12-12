@@ -1,4 +1,5 @@
 #include "board.hpp"
+#include "feedback.hpp"
 #include <aaudio/AAudio.h>
 #include <jni.h>
 #include <atomic>
@@ -31,6 +32,9 @@ struct Engine {
     int generation=0;
     std::atomic<int> error{0},peak{0},missed{0};
     std::unique_ptr<Board> board;
+    std::unique_ptr<FeedbackGuard> guard;
+    int expectedIn=0,expectedOut=0;
+    static constexpr int feedbackStop=-10001;
     Mailbox mail;
     Change pending;
     Patch current{};
@@ -93,11 +97,21 @@ struct Engine {
                     if(fader<=0){
                         current=pending.patch;
                         board->configure(current,true);
+                        if(guard) guard->restartRamp();
                         generation=pending.generation;
                         switching=false; fader=0;
                     }
                 } else if(fader<1) fader=std::min(1.f,fader+250.f/rate);
                 float y=board->tick(x,fader);
+                if(guard){
+                    y=guard->tick(x,y,current[Echo*4]||current[Room*4]);
+                    if(guard->tripped()){
+                        // The rest of the output block is already zero. Do not
+                        // resume until the user explicitly opens a new stream.
+                        error=feedbackStop;
+                        return AAUDIO_CALLBACK_RESULT_STOP;
+                    }
+                }
                 *dst++=y; *dst++=y;
             }
             frames-=n;
@@ -136,7 +150,8 @@ struct Engine {
         }
         return AAUDIO_OK;
     }
-    int start(int inputId,int outputId,int bursts,int channel,const Change& initial){
+    int start(int inputId,int outputId,int bursts,int channel,bool analog,const Change& initial){
+        expectedIn=inputId;expectedOut=outputId;
         int r=open(false,outputId,2,true,0);
         if(r<0) r=open(false,outputId,2,false,0);
         if(r<0) return r;
@@ -157,6 +172,7 @@ struct Engine {
         if(r<0) return r;
         channels=AAudioStream_getChannelCount(in);
         left=channel;
+        if(analog) guard=std::make_unique<FeedbackGuard>(rate);
         board=std::make_unique<Board>(rate);
         generation=initial.generation;
         current=initial.patch;
@@ -179,11 +195,11 @@ extern "C" JNIEXPORT void JNICALL Java_br_com_riffbox_Native_set(JNIEnv* env,jcl
     if(reset) latest.generation++;
     if(engine) engine->mail.send(latest);
 }
-extern "C" JNIEXPORT jint JNICALL Java_br_com_riffbox_Native_start(JNIEnv*,jclass,jint in,jint out,jint bursts,jint channel){
+extern "C" JNIEXPORT jint JNICALL Java_br_com_riffbox_Native_start(JNIEnv*,jclass,jint in,jint out,jint bursts,jint channel,jboolean analog){
     if(in<=0 || out<=0 || channel<0 || channel>1) return -1;
     engine.reset();
     auto e=std::make_unique<Engine>();
-    int r=e->start(in,out,std::clamp(bursts,1,4),channel,latest);
+    int r=e->start(in,out,std::clamp(bursts,1,4),channel,analog,latest);
     if(r==0) engine=std::move(e);
     return r;
 }
@@ -193,6 +209,9 @@ extern "C" JNIEXPORT void JNICALL Java_br_com_riffbox_Native_stop(JNIEnv*,jclass
 extern "C" JNIEXPORT void JNICALL Java_br_com_riffbox_Native_stats(JNIEnv* env,jclass,jintArray values){
     if(!engine || env->GetArrayLength(values)<9) return;
     Engine& e=*engine;
+    if(!e.error.load() && (AAudioStream_getDeviceId(e.in)!=e.expectedIn ||
+                          AAudioStream_getDeviceId(e.out)!=e.expectedOut))
+        e.error=AAUDIO_ERROR_DISCONNECTED;
     jint v[]={e.error.load(),e.rate,e.burst,AAudioStream_getBufferSizeInFrames(e.out),
         std::max(0,AAudioStream_getXRunCount(e.out)),e.missed.load(),e.peak.load(),
         AAudioStream_getSharingMode(e.out)==AAUDIO_SHARING_MODE_EXCLUSIVE,

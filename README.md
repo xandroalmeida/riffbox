@@ -2,6 +2,16 @@
 
 Pedaleira para Android 9 ou superior. A entrada da guitarra passa por 14 módulos em série e volta pelos dois canais da mesma interface. O processamento acontece no celular, sem internet ou gravação em arquivo.
 
+## Proteção de retorno da versão 1.3
+
+A proteção entra automaticamente quando o Android identifica o conector P2 com microfone (TRRS). Confira a identificação em **Áudio**. Se ocorreu um apito, mantenha os fones fora dos ouvidos e o volume físico no mínimo na primeira verificação. Pare o áudio antes de conectar ou remover os cabos. O [manual do iRig 2, página 7](https://www.markertek.com/Attachments/Manuals/IKMultimedia/142930-Manual.pdf#page=7) também alerta para a possibilidade de realimentação com fones.
+
+No P2, a saída é limitada a 0,20 de escala digital e a oito vezes o pico recente de entrada antes do ganho. A proteção não adiciona buffers. A entrada de um setup tem uma rampa de 90 ms e a transição de bypass dura 25 ms. O volume e a sustentação podem diminuir em timbres de alto ganho ou com repetições longas. Em USB, o limite adicional e o detector de apitos ficam fora do caminho do sinal.
+
+Um tom intenso e quase senoidal, acima de 1,5 kHz e estável por cerca de 130 ms, pode interromper o áudio. É necessário ligar manualmente após a interrupção. O detector pode reagir a harmônicos sustentados ou deixar passar retornos de outras frequências. O limite digital não determina o volume acústico do fone. Se o apito voltar, pare o áudio.
+
+O teste `tests/feedback.cpp` simula um retorno atrasado da saída para a entrada e verifica o comportamento ao ativar o Fuzz e trocar de setup. Os resultados são de simulação. A validação do caminho físico depende do celular, da interface e dos fones.
+
 ## Painel da versão 1.2
 
 A chave vermelha liga e desliga o áudio. O medidor acima do status usa o pico de entrada informado pelo motor de áudio. Toque no visor superior para trocar de setup, no inferior para ajustar o efeito selecionado e no botão Áudio para configurar a interface. Arraste o controle metálico ao lado de VOL para ajustar a saída geral. Nos menus, as luzes âmbar indicam a seleção ativa.

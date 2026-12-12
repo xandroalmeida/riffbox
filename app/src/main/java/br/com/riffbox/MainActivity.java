@@ -38,7 +38,14 @@ public final class MainActivity extends Activity {
         @Override public void run(){
             if(!running) return;
             Native.stats(stats);
-            if(stats[0]!=0){stopAudio(); message("Áudio interrompido. Confira a conexão e toque em Ligar.");return;}
+            if(stats[0]!=0){
+                stopAudio();
+                if(stats[0]==-10001){
+                    dialog("Proteção de áudio").setMessage("O áudio foi desligado após um tom agudo contínuo. Retire os fones e abaixe o volume físico. Verifique os cabos e reduza o ganho antes de ligar novamente.")
+                        .setPositiveButton("Entendi",null).show();
+                }else message("Áudio interrompido. Confira a conexão e toque em Ligar.");
+                return;
+            }
             meter.signal(stats[6]);
             status.setText(String.format(Locale.ROOT,"%.1f kHz  /  %d fr",stats[1]/1000f,stats[3]));
             route.setText(stats[6]>970?"PICO!":stats[4]+stats[5]>0?"ÁUDIO !":"ÁUDIO");
@@ -453,7 +460,7 @@ public final class MainActivity extends Activity {
         if(p==null || running) return;
         inID=p[0].getId();outID=p[1].getId();
         Native.set(patch.v,true);
-        int code=Native.start(inID,outID,bursts,channel);
+        int code=Native.start(inID,outID,bursts,channel,p[0].getType()==AudioDeviceInfo.TYPE_WIRED_HEADSET);
         if(code!=0){
             dialog("Não foi possível abrir o áudio").setMessage("Confira a interface e as permissões. Feche outros apps de áudio e tente o canal esquerdo. Código AAudio "+code+".")
                 .setPositiveButton("OK",null).setNeutralButton("Ajustes",(d,w)->audioSettings()).show();return;
@@ -477,7 +484,7 @@ public final class MainActivity extends Activity {
         LinearLayout l=panel();
         AudioDeviceInfo[] p=pair();
         TextView info=text("",WHITE,14);info.setSingleLine(false);info.setGravity(Gravity.START);
-        String desc=p==null?"Sem interface com entrada e saída":p[0].getType()==AudioDeviceInfo.TYPE_WIRED_HEADSET?"Entrada e saída • conector TRRS":"USB • "+p[0].getProductName();
+        String desc=p==null?"Sem interface com entrada e saída":p[0].getType()==AudioDeviceInfo.TYPE_WIRED_HEADSET?"P2 / TRRS • proteção contra retorno":"USB • "+p[0].getProductName();
         if(running){
             desc+=String.format(Locale.getDefault(),"\n%d Hz · %s · %s\nBuffer de saída de %d quadros (%.2f ms)\nFalhas de saída %d · leituras parciais %d\nO buffer é só parte da latência total.",
                 stats[1],stats[7]==1?"exclusivo":"compartilhado",stats[8]==1?"baixa latência":"padrão",stats[3],1000.*stats[3]/stats[1],stats[4],stats[5]);
