@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riffbox — Pedaleira de guitarra para Android</title>
+<meta name="description" content="Ouça oito timbres de rock e blues. Conheça os 14 módulos da pedaleira Riffbox, conecte a guitarra ao iRig e crie seus próprios setups no Android.">
+<meta name="theme-color" content="#181817">
+<meta property="og:image" content="https://xandroalmeida.github.io/riffbox/img/riffbox.webp">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="guia.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="metal">
+  <nav class="wrap" aria-label="Navegação principal">
+    <a class="brand" href="#inicio"><img src="icon.svg" alt="" width="29" height="29">Riffbox</a>
+    <a href="#timbres">Timbres</a><a href="#pedais">Efeitos</a><a class="optional" href="#ligar">Como tocar</a>
+    <a href="https://github.com/xandroalmeida/riffbox#readme">Manual ↗</a>
+  </nav>
+</header>
+<main id="inicio">
+  <section class="hero cloth">
+    <div class="wrap intro">
+      <div class="pitch">
+        <div class="eyebrow"><i class="lamp"></i> Android 9+ &nbsp; / &nbsp; Versão de teste 1.3</div>
+        <h1>Riffbox</h1>
+        <h2>Rock e blues no seu celular.</h2>
+        <p>Conecte a guitarra ao iRig e monte sua pedaleira com 14 módulos, do fuzz ao pré valvulado. Toque com fone ou cubo, mesmo sem internet.</p>
+        <div class="cta"><a class="key ivory" href="#baixar">Baixar para Android ↓</a><a class="key" href="#timbres">▶ &nbsp;Ouvir timbres</a></div>
+      </div>
+      <div class="rig" aria-label="Pré valvulado Hot Glass e pedais Woolly, Green Fire e Pacific" role="img">
+        <img class="amp" src="img/hot-glass.webp" alt="" fetchpriority="high">
+        <img class="fuzz" src="img/woolly.webp" alt="">
+        <img class="sea" src="img/pacific.webp" alt="">
+        <img class="od" src="img/green-fire.webp" alt="" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="timbres">
+    <div class="eyebrow">01 &nbsp; / &nbsp; Banco de sons</div>
+    <h2>Uma frase, oito timbres.</h2>
+    <p>Ouça a mesma guitarra sintetizada passar pelos oito setups do app. Comece com o volume baixo.</p>
+    <div class="deck metal">
+      <div class="player">
+        <button class="play" id="play" type="button" aria-label="Reproduzir trecho"><span></span></button>
+        <div class="display" aria-live="polite">
+          <div class="screen"><span id="bank"></span><span id="timer" aria-live="off">0:00 / 0:08</span></div>
+          <strong id="sound"></strong>
+          <div class="track"><div id="progress"></div></div>
+        </div>
+        <div class="controls"><button class="key" id="back" aria-label="Timbre anterior">‹</button><button class="key" id="next" aria-label="Próximo timbre">›</button></div>
+      </div>
+      <div class="bank" id="sounds" role="group" aria-label="Escolher timbre"></div>
+      <div class="description"><strong id="about"></strong><span id="path"></span></div>
+      <audio id="audio" preload="none"></audio>
+      <div id="error" role="alert" hidden>Não foi possível reproduzir. <a id="file" href="audio/1.wav">Abrir o trecho de áudio</a></div>
+    </div>
+    <noscript>Ative JavaScript para ouvir os exemplos e explorar os módulos, ou consulte o <a href="https://github.com/xandroalmeida/riffbox#readme">manual completo</a>.</noscript>
+  </section>
+
+  <section class="wrap block" id="pedais">
+    <div class="eyebrow">02 &nbsp; / &nbsp; Cadeia de sinal</div>
+    <h2>Explore os 14 módulos.</h2>
+    <p>Escolha uma miniatura ou deslize sobre o pedal para conhecer os controles.</p>
+    <div class="board metal">
+      <div class="modules" role="group" aria-label="Escolher módulo" id="modules"></div>
+      <div class="detail">
+        <div class="stage cloth" id="stage">
+          <button class="key" id="prevPedal" aria-label="Módulo anterior">‹</button>
+          <img src="img/green-fire.webp" id="pedal" alt="Pedal Green Fire" width="420" height="480" draggable="false">
+          <button class="key" id="nextPedal" aria-label="Próximo módulo">›</button>
+        </div>
+        <article aria-live="polite">
+          <div class="eyebrow" id="type"></div>
+          <h3 id="model"></h3><p id="tone"></p>
+          <dl id="knobs"></dl><p id="tip"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="ligar">
+    <div class="eyebrow">03 &nbsp; / &nbsp; Primeiros passos</div>
+    <h2>Da guitarra ao fone.</h2>
+    <ol class="steps">
+      <li><h3>Conecte o iRig</h3><p>Com o áudio parado, ligue a guitarra à entrada e o fone ou cubo à saída do iRig. Plugue a interface no celular. Se houver seletor, escolha FX.</p></li>
+      <li><h3>Escolha um timbre</h3><p>Com o volume no mínimo e os fones fora dos ouvidos, escolha Chicago Blues. Toque em Ligar e permita o acesso ao microfone para receber a guitarra.</p></li>
+      <li><h3>Faça seu ajuste</h3><p>Toque uma corda e observe o medidor. Suba o volume aos poucos. Deslize para trocar de pedal, arraste os botões na vertical e use Salvar para guardar o timbre.</p></li>
+    </ol>
+    <a class="link" href="https://github.com/xandroalmeida/riffbox#readme">Abrir o manual ilustrado ↗</a>
+  </section>
+  <section class="wrap" id="baixar">
+    <div class="download metal">
+      <div><div class="eyebrow"><i class="lamp"></i> Riffbox 1.3 &nbsp; / &nbsp; Teste</div>
+        <h2>Baixar para Android</h2>
+        <p>Android 9 ou superior e interface com entrada e saída de áudio por cabo. Abra o APK no celular e toque em Instalar. Esta versão tem assinatura local de desenvolvimento.</p>
+        <p><strong>Atenção ao volume.</strong> A proteção contra microfonia no P2 foi testada em simulação. Ainda pode ocorrer um apito com fones. Se acontecer, toque em Parar, retire os fones e reduza o volume físico.</p>
+      </div>
+      <div class="get"><a class="key ivory" href="https://github.com/xandroalmeida/riffbox/releases/download/v1.3/Riffbox.apk">Baixar APK · 16,7 MB ↓</a>
+        <a class="link" href="https://github.com/xandroalmeida/riffbox/releases/tag/v1.3">Notas desta versão ↗</a></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#inicio">Riffbox</a><a href="https://github.com/xandroalmeida/riffbox">GitHub ↗</a><a href="https://github.com/xandroalmeida/riffbox/issues/new">Relatar problema ↗</a></footer>
+</body>
+</html>

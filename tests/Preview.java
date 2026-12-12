@@ -13,6 +13,7 @@ public class Preview {
         })) throw new IllegalStateException();
         Bridge.prepareThread();
         PedalArt art=new PedalArt(null);
+        if(args.length>1 && args[1].equals("--manual")) ManualArt.export(art);
         PedalArt.Layout cab=PedalArt.L[7];
         if(cab.switchHit(7,150,329) || cab.switchHit(7,96,329)
                 || !cab.switchHit(7,cab.ledX,cab.ledY) || !cab.switchHit(7,cab.swX,cab.swY)

@@ -1,61 +1,299 @@
 # Riffbox
 
-Pedaleira para Android 9 ou superior. A entrada da guitarra passa por 14 módulos em série e volta pelos dois canais da mesma interface. O processamento acontece no celular, sem internet ou gravação em arquivo.
+**Sua pedaleira de rock e blues para Android.** Conecte a guitarra ao iRig, escolha um dos oito timbres prontos e ajuste os 14 módulos com o dedo. Dá para tocar com fones ou com um cubo de guitarra. O app funciona sem internet.
 
-## Proteção de retorno da versão 1.3
+[Ouvir os oito timbres](https://xandroalmeida.github.io/riffbox/#timbres) · [Baixar o APK 1.3 para teste](https://github.com/xandroalmeida/riffbox/releases/download/v1.3/Riffbox.apk) · [Ver a versão no GitHub](https://github.com/xandroalmeida/riffbox/releases/tag/v1.3)
 
-A proteção entra automaticamente quando o Android identifica o conector P2 com microfone (TRRS). Confira a identificação em **Áudio**. Se ocorreu um apito, mantenha os fones fora dos ouvidos e o volume físico no mínimo na primeira verificação. Pare o áudio antes de conectar ou remover os cabos. O [manual do iRig 2, página 7](https://www.markertek.com/Attachments/Manuals/IKMultimedia/142930-Manual.pdf#page=7) também alerta para a possibilidade de realimentação com fones.
+![Pedais do Riffbox conectados em série, com o pré Hot Glass no centro](docs/img/riffbox.webp)
 
-No P2, a saída é limitada a 0,20 de escala digital e a oito vezes o pico recente de entrada antes do ganho. A proteção não adiciona buffers. A entrada de um setup tem uma rampa de 90 ms e a transição de bypass dura 25 ms. O volume e a sustentação podem diminuir em timbres de alto ganho ou com repetições longas. Em USB, o limite adicional e o detector de apitos ficam fora do caminho do sinal.
+[Primeiros passos](#primeiros-passos) · [Controles](#controles) · [Timbres prontos](#timbres-prontos) · [Guia dos efeitos](#guia-dos-efeitos) · [Salvar um timbre](#salvar-um-timbre) · [Resolver problemas](#resolver-problemas)
 
-Um tom intenso e quase senoidal, acima de 1,5 kHz e estável por cerca de 130 ms, pode interromper o áudio. É necessário ligar manualmente após a interrupção. O detector pode reagir a harmônicos sustentados ou deixar passar retornos de outras frequências. O limite digital não determina o volume acústico do fone. Se o apito voltar, pare o áudio.
+## Primeiros passos
 
-O teste `tests/feedback.cpp` simula um retorno atrasado da saída para a entrada e verifica o comportamento ao ativar o Fuzz e trocar de setup. Os resultados são de simulação. A validação do caminho físico depende do celular, da interface e dos fones.
+> [!WARNING]
+> **Comece com o volume físico no mínimo e os fones fora dos ouvidos.** Pode ocorrer microfonia mesmo com fones. A proteção para o conector P2 foi testada em simulação e ainda precisa de validação com o equipamento real. Se ouvir um apito, toque em **Parar**, retire os fones e abaixe o volume. Pare o áudio antes de mexer nos cabos.
 
-## Painel da versão 1.2
+### 1. Instale no celular
 
-A chave vermelha liga e desliga o áudio. O medidor acima do status usa o pico de entrada informado pelo motor de áudio. Toque no visor superior para trocar de setup, no inferior para ajustar o efeito selecionado e no botão Áudio para configurar a interface. Arraste o controle metálico ao lado de VOL para ajustar a saída geral. Nos menus, as luzes âmbar indicam a seleção ativa.
+Você precisa de Android 9 ou mais recente, uma guitarra, um cabo de instrumento e uma interface com entrada e saída, como o iRig. A versão 1.3 é de teste e usa uma assinatura local de desenvolvimento.
 
-## Novidades da versão 1.1
+Abra o [arquivo Riffbox.apk](https://github.com/xandroalmeida/riffbox/releases/download/v1.3/Riffbox.apk) no celular e toque em **Instalar**. Use o arquivo da página oficial deste projeto. Se já tiver o Riffbox, escolha atualizar para conservar os timbres salvos.
 
-Cada módulo tem sua própria carcaça e disposição de controles. O **Hot Glass** é o cabeçote com três válvulas iluminadas. Toque na grade ou na chave POWER para ativar o pré. Ajuste ganho e master para controlar a saturação e o nível de saída. Graves, médios e agudos oferecem ±12 dB em 115 Hz, 750 Hz e 3,3 kHz. A presença ajusta o brilho do estágio de saída. A posição central das três bandas mantém a resposta da versão 1.0.
+### 2. Ligue os cabos
 
-A ordem padrão é Fuzz → Wah → Compressor → Overdrive → Distorção → Gate → Pré → Phaser → Flanger → Chorus → Tremolo → Delay → Reverb → Caixa. No preset **Fuzz de garagem**, o Phaser vem antes do pré. Os setups pessoais conservam a ordem gravada. Para aplicar a nova sequência a um setup antigo, abra **Ordem**, toque em **Ordem padrão** e salve o resultado.
+1. Conecte a guitarra à entrada do iRig.
+2. Ligue o fone ou o cubo à saída do iRig. Se houver uma chave **FX / THRU**, escolha **FX** para ouvir os efeitos do celular.
+3. Conecte o iRig ao Android. No modelo analógico, o celular precisa reconhecer um fone **com microfone**. Um adaptador que só reproduz som não recebe a guitarra. No modelo USB, a mesma interface deve oferecer entrada e saída.
 
-Toque no apoio de borracha do RIOT ou do VOODOO para ativar o efeito. No VOODOO, deslize nesse apoio para abrir e fechar o wah manualmente. Os controles Auto e Pico regulam a sensibilidade e a ressonância. O mostrador do compressor e as bobinas de fita são elementos gráficos estáticos.
+O Riffbox usa a interface com fio. O alto-falante interno e os fones Bluetooth não servem como saída no app.
 
-## Instalar no Samsung conectado ao Mac
+### 3. Toque a primeira frase
 
-Com o aparelho desbloqueado e a depuração USB autorizada para este Mac, abra `Instalar.command` no Finder ou execute `./Instalar.command` nesta pasta. O instalador usa o único dispositivo físico USB conectado, instala `build/Riffbox.apk` e abre o app. A opção de atualização do ADB preserva os setups de uma instalação com a mesma assinatura. O APK tem assinatura local de desenvolvimento.
+Escolha **Chicago Blues** no visor superior. Toque em **Ligar** e permita o acesso ao microfone. Essa permissão recebe o sinal da guitarra. O Riffbox não grava o áudio nem o envia pela internet.
 
-## Primeiro uso
+Toque uma corda e observe as barras acima do visor. Suba o volume físico aos poucos. Com fones, deixe **CAB** ligado para começar. Com um cubo, experimente desligar **CAB** e usar o canal limpo do amplificador.
 
-1. Conecte a guitarra à interface e o fone ou cubo à saída que recebe o sinal processado do celular. Em interfaces com seletor FX/THRU, selecione FX. Comece com o volume físico baixo.
-2. Conecte o iRig ao celular. Para o iRig analógico o Android precisa detectar um headset com microfone. Adaptadores apenas de saída não funcionam. Para iRig digital a entrada e a saída USB precisam aparecer como áudio do mesmo dispositivo. O app recusa rotas internas e Bluetooth.
-3. Toque em **Ligar** e permita o acesso ao microfone. Se o som estiver fraco, ajuste primeiro o nível na interface e depois o ganho em **Áudio**. Se aparecer **PICO!**, diminua o ganho físico. Caso o sinal USB esteja apenas no canal direito, marque a opção de canal direito.
-4. Deslize na horizontal para trocar de pedal. Arraste os botões na vertical. Toque na chave cromada ou mantenha uma miniatura pressionada para ligar ou desligar o efeito. Toque no nome abaixo do pedal para abrir os controles de precisão.
-5. Em **Ordem**, o primeiro módulo recebe o sinal da guitarra. As setas mudam a posição e o nome alterna o bypass. Experimente deixar **CAB** ligado com fone e desligado com um cubo de guitarra.
-6. Abra o seletor no topo para acessar os oito setups iniciais. **Salvar** guarda uma cópia com nome, ordem, controles, estados, volume e ganho. Para substituir um setup pessoal, use o mesmo nome e confirme. Para excluir, segure o nome na lista. O asterisco após o nome indica alterações. O último estado de edição também é recuperado ao reabrir o app.
-7. **Parar** fecha os fluxos de áudio. O app mantém a tela acesa ao tocar e para ao sair da tela ou remover a interface.
+## Controles
 
-## Latência
+| O que você quer fazer | Onde tocar |
+| --- | --- |
+| Trocar de pedal | Deslize para os lados ou toque em uma miniatura na barra inferior. |
+| Ligar ou desligar um efeito | Toque na chave, na luz ou no apoio de borracha. Também dá para manter a miniatura pressionada. A luz acesa indica que o efeito está ativo. |
+| Girar um botão | Arraste para cima para aumentar ou para baixo para diminuir. O valor aparece durante o movimento. |
+| Ajustar com precisão | Toque no visor com o nome do efeito, logo abaixo do pedal. Arraste os controles da janela e toque em **Pronto**. |
+| Mudar o volume de tudo | Arraste o controle metálico ao lado de **VOL**. O volume de um pedal individual também afeta os pedais seguintes. |
+| Mudar a sequência | Abra **Ordem**. As setas movem os efeitos e um toque no nome liga ou desliga o módulo. |
+| Encerrar | Toque em **Parar**. O áudio também para ao sair da tela do app ou desconectar a interface. |
 
-Em **Áudio**, comece com dois blocos. Tente um bloco se o som estiver estável. Se houver estalos ou o contador de falhas aumentar, volte para dois ou quatro. Aplique a troca com volume baixo, pois o app reabre os fluxos. O valor em ms na tela representa só o buffer de saída. Para medir o atraso completo, grave simultaneamente uma referência do sinal de entrada e a saída do iRig em canais separados de outro dispositivo. Use o setup direto, compare os transientes e divida a diferença em amostras pela taxa da gravação. Repita com seu setup de uso.
+## Timbres prontos
 
-O motor C++ usa [AAudio](https://developer.android.com/ndk/guides/audio/aaudio/aaudio) com preferência por modo exclusivo e baixa latência, taxa de saída escolhida pelo sistema e captura na mesma taxa. O callback de saída lê a entrada sem bloquear. Os buffers e as curvas de saturação são preparados antes da execução. A troca de setup usa uma breve atenuação para evitar cliques. O tempo do pedal de delay regula as repetições, mantendo o sinal direto.
+Um **setup** guarda o conjunto de pedais, a ordem, quais estão ligados e os ajustes de cada um. Toque no nome do setup no topo para abrir a lista. Para comparar os sons antes de tocar, [ouça a mesma frase nos oito setups](https://xandroalmeida.github.io/riffbox/#timbres).
 
-## Modelos
+<!-- setups -->
 
-- Gate por envelope, compressor de ganho variável e wah por filtro de estado variável com posição manual e sensibilidade à palhetada.
-- Fuzz com dois estágios e polarização variável. Overdrive com ênfase de médios, sinal direto e diodos na realimentação. Distorção com diodos em derivação.
-- O Hot Glass tem dois estágios de triodo. A curva estática resolve a reta de carga de uma 12AX7 com o [modelo de Norman Koren](https://www.normankoren.com/Audio/Spice_preamp_2.html), alimentação virtual de 285 V e resistência de placa de 100 kΩ. A simulação inclui acoplamento entre estágios, compressão dinâmica e controle de presença. Os quatro módulos não lineares usam sobreamostragem de 4×.
-- A caixa combina filtros de ressonância, médios e corte de agudos. O phaser usa seis filtros passa-tudo. Flanger e chorus usam atrasos fracionários modulados. Tremolo, eco com realimentação filtrada e reverb de filtros em pente e difusores completam a cadeia.
+| Setup | Quando usar | Efeitos ligados, na ordem em que você ouve |
+| --- | --- | --- |
+| **Chicago Blues** | Blues com dinâmica de palhetada e um pouco de ambiente. | Overdrive → Pré valvulado → Reverb → Caixa de alto-falantes |
+| **British Crunch** | Acordes de rock clássico com o pré saturado. | Noise gate → Pré valvulado → Reverb → Caixa de alto-falantes |
+| **Texas Shuffle** | Blues ritmado com ataque uniforme e eco curto. | Compressor → Overdrive → Pré valvulado → Delay → Caixa de alto-falantes |
+| **Fuzz de garagem** | Fuzz espesso com o Phaser antes do pré. | Fuzz → Phaser → Pré valvulado → Caixa de alto-falantes |
+| **Solo de arena** | Notas longas com distorção, eco e ambiência. | Distorção → Noise gate → Pré valvulado → Delay → Reverb → Caixa de alto-falantes |
+| **Clean espacial** | Arpejos limpos com o movimento do chorus. | Compressor → Pré valvulado → Chorus → Delay → Reverb → Caixa de alto-falantes |
+| **Tremolo vintage** | Acordes pulsantes com uma cauda de reverb. | Pré valvulado → Tremolo → Reverb → Caixa de alto-falantes |
+| **Direto • sem efeitos** | Guitarra sem os módulos de efeito, para comparar o timbre. | Todos desligados |
 
-Os modelos são aproximações digitais. A resposta de um pedal comercial específico e a latência física no conjunto Samsung/iRig ainda precisam de comparação instrumental.
+<!-- /setups -->
 
-## Desenvolvimento
+## Guia dos efeitos
 
-- Abra a pasta no Android Studio ou execute `./gradlew :app:assembleDebug` com JDK 17, SDK 35 e NDK 28.2.13676358.
-- O caminho usado para gerar o APK neste Mac foi `./build.sh`. Ele usa diretamente JDK 17, Build Tools 35.0.0 e o NDK, sem daemon Gradle.
-- `./tests/run.sh` testa os setups, a serialização, os efeitos, o tempo do eco e os limites de saída. Inclui testes com AddressSanitizer e UndefinedBehaviorSanitizer no Mac.
-- `./tests/preview.sh` renderiza os 14 módulos com o Layoutlib do Android Studio instalado neste Mac. A galeria fica em `build/board.png` e as prévias individuais em `build/pedal0.png` até `build/pedal13.png`. São renderizações do componente gráfico.
+A guitarra passa pelos módulos na ordem que aparece na barra inferior, da esquerda para a direita. Só os módulos ligados alteram o som. Aqui eles aparecem na ordem padrão. No **Fuzz de garagem**, por exemplo, o Phaser vem antes do pré.
+
+<!-- modulos -->
+
+### 01 · Woolly — Fuzz
+
+<img align="right" width="155" alt="Woolly no Riffbox" src="docs/img/woolly.webp">
+
+Engrossa cada nota com uma distorção áspera. Em riffs de uma corda, a nota ganha uma cauda granulada. Acordes cheios podem virar uma massa de som.
+
+- **Fuzz** aumenta a saturação.
+- **Timbre** abre ou escurece o som.
+- **Volume** regula o nível enviado ao próximo pedal.
+
+**Experimente.** Toque um riff só com a tônica e a quinta. Comece com Fuzz em 30% e suba aos poucos. Para ouvir o caráter do Woolly, desligue as outras distorções.
+
+<br clear="all">
+
+### 02 · Voodoo — Wah e auto wah
+
+<img align="right" width="155" alt="Voodoo no Riffbox" src="docs/img/voodoo.webp">
+
+Realça uma faixa de frequências e faz a guitarra soar como uma voz que abre e fecha a boca. Você pode controlar a abertura com o dedo ou com a força da palhetada.
+
+- **Pedal** posiciona a abertura do wah.
+- **Auto** faz o filtro responder à palhetada.
+- **Pico** acentua o efeito de voz.
+
+**Experimente.** Toque na borracha para ligar. Com Auto em zero, arraste o apoio para cima e para baixo enquanto uma nota soa. Depois suba Auto e alterne palhetadas leves e fortes.
+
+<br clear="all">
+
+### 03 · Squeeze — Compressor
+
+<img align="right" width="155" alt="Squeeze no Riffbox" src="docs/img/squeeze.webp">
+
+Aproxima o volume das notas fortes e fracas. Ajuda os dedilhados a soar por igual e deixa a parte final das notas mais presente.
+
+- **Sustain** intensifica a compressão.
+- **Ataque** quando aumentado, deixa passar mais do início da palhetada.
+- **Volume** ajusta a saída do compressor.
+
+**Experimente.** Toque um arpejo com Sustain em 35%. Se o início das notas perder definição, aumente Ataque. Acerte o Volume para comparar o som com o pedal ligado e desligado.
+
+<br clear="all">
+
+### 04 · Green Fire — Overdrive
+
+<img align="right" width="155" alt="Green Fire no Riffbox" src="docs/img/green-fire.webp">
+
+Dá um leve rasgado nas palhetadas fortes e destaca os médios. É uma boa escolha para um blues que alterna acordes suaves e frases mais intensas.
+
+- **Drive** regula a quantidade de saturação.
+- **Timbre** controla o brilho.
+- **Volume** define a força do sinal que chega ao próximo estágio.
+
+**Experimente.** Abra Chicago Blues. Toque a mesma frase primeiro com os dedos e depois com a palheta. Se quiser um som mais limpo, reduza Drive antes de mexer no volume geral.
+
+<br clear="all">
+
+### 05 · Riot — Distorção
+
+<img align="right" width="155" alt="Riot no Riffbox" src="docs/img/riot.webp">
+
+Produz uma distorção firme, com ataque marcado e notas longas. Funciona bem em bases de rock pesado e solos que precisam se destacar.
+
+- **Ganho** aumenta a distorção.
+- **Timbre** realça ou suaviza os agudos.
+- **Volume** ajusta o nível de saída do pedal.
+
+**Experimente.** Toque na placa preta de borracha para ligar. Comece com Ganho em 40% e abafe as cordas graves com a palma da mão. Se o riff perder definição, recue o ganho.
+
+<br clear="all">
+
+### 06 · Hush — Noise gate
+
+<img align="right" width="155" alt="Hush no Riffbox" src="docs/img/hush.webp">
+
+Atenua o chiado nas pausas. É útil depois de pedais de ganho, especialmente em riffs com paradas bruscas. Ele também pode cortar o final de notas suaves.
+
+- **Limiar** define abaixo de que nível o efeito começa a fechar.
+- **Suavizar** prolonga o fechamento.
+- **Corte** determina quanto o ruído diminui.
+
+**Experimente.** Abafe as cordas e suba Limiar até o chiado recuar. Toque uma nota e espere que ela desapareça. Se a nota acabar cedo, baixe Limiar ou aumente Suavizar.
+
+<br clear="all">
+
+### 07 · Hot Glass — Pré valvulado
+
+<img align="right" width="155" alt="Hot Glass no Riffbox" src="docs/img/hot-glass.webp">
+
+É o cabeçote da pedaleira. Com pouco ganho, preserva a dinâmica da mão direita. Ao aumentar o ganho, o ataque fica mais redondo e aparece a saturação quente de válvulas.
+
+- **Ganho** leva o pré do limpo ao saturado.
+- **Graves** dá peso às cordas baixas.
+- **Médios** faz a guitarra aparecer na banda.
+- **Agudos** define o brilho.
+- **Presença** realça o ataque e o recorte das notas.
+- **Master** ajusta a saída do pré antes dos efeitos seguintes.
+
+**Experimente.** Toque em POWER ou na grade das válvulas. Desligue FUZZ, OD e DIST. Deixe Graves, Médios e Agudos no centro, aumente Ganho devagar e compense o volume com Master.
+
+<br clear="all">
+
+### 08 · Orbit — Phaser
+
+<img align="right" width="155" alt="Orbit no Riffbox" src="docs/img/orbit.webp">
+
+Cria um movimento circular, como se algumas frequências entrassem e saíssem de foco. Experimente em acordes longos ou em uma base com levada de funk rock.
+
+- **Veloc.** muda o ritmo da varredura.
+- **Profund.** abre o alcance do movimento.
+- **Mix** combina o som original com o efeito.
+
+**Experimente.** Experimente uma varredura lenta em 0,4 Hz. No setup Fuzz de garagem, mova o Orbit para depois do pré e compare com a posição original.
+
+<br clear="all">
+
+### 09 · Jet Stream — Flanger
+
+<img align="right" width="155" alt="Jet Stream no Riffbox" src="docs/img/jet-stream.webp">
+
+Mistura a guitarra com uma cópia ligeiramente atrasada que se move no tempo. O resultado vai de um brilho metálico discreto até o som de um jato passando.
+
+- **Veloc.** controla o ritmo da passagem.
+- **Profund.** amplia a varredura.
+- **Retorno** devolve parte do efeito ao próprio pedal e acentua a ressonância.
+
+**Experimente.** Segure um acorde aberto e comece com Retorno em 20%. Aumente aos poucos para ouvir o som metálico aparecer.
+
+<br clear="all">
+
+### 10 · Pacific — Chorus
+
+<img align="right" width="155" alt="Pacific no Riffbox" src="docs/img/pacific.webp">
+
+Cria a impressão de duas guitarras tocando juntas, com pequenas diferenças de afinação. Dá corpo a dedilhados e acordes limpos.
+
+- **Veloc.** define o ritmo da oscilação.
+- **Profund.** controla a variação de afinação.
+- **Mix** determina quanto da cópia você ouve.
+
+**Experimente.** Escolha Clean espacial e desligue DLY e REV por um momento. Toque um arpejo com Mix em 30%. Se a afinação parecer instável, reduza Profund.
+
+<br clear="all">
+
+### 11 · Pulse — Tremolo
+
+<img align="right" width="155" alt="Pulse no Riffbox" src="docs/img/pulse.webp">
+
+Faz o volume pulsar em intervalos regulares, mantendo a afinação. Pode produzir uma ondulação suave de blues ou cortes rítmicos bem marcados.
+
+- **Veloc.** define quantos pulsos soam por segundo.
+- **Profund.** regula a queda de volume.
+- **Forma** vai de uma onda suave a cortes mais abruptos.
+
+**Experimente.** No Tremolo vintage, ajuste Veloc. para 2 Hz. Em uma música a 120 batidas por minuto, isso corresponde a uma pulsação por batida.
+
+<br clear="all">
+
+### 12 · Tape Echo — Delay
+
+<img align="right" width="155" alt="Tape Echo no Riffbox" src="docs/img/tape-echo.webp">
+
+Repete as notas como um eco. A cada volta, as repetições perdem um pouco do brilho, deixando espaço para a frase seguinte.
+
+- **Tempo** define o intervalo entre ecos em milissegundos.
+- **Repetir** controla por quanto tempo o eco se mantém.
+- **Mix** regula o volume das repetições.
+
+**Experimente.** Para um eco curto de rockabilly, tente 110 ms, Repetir em 15% e Mix em 20%. Para um solo mais espaçado, experimente 350 ms.
+
+<br clear="all">
+
+### 13 · Cathedral — Reverb
+
+<img align="right" width="155" alt="Cathedral no Riffbox" src="docs/img/cathedral.webp">
+
+Cria a sensação de tocar dentro de um ambiente. As reflexões se misturam e formam uma cauda contínua depois de cada nota.
+
+- **Sala** aumenta a duração da cauda.
+- **Abafar** tira brilho das reflexões.
+- **Mix** regula quanto do ambiente acompanha a guitarra.
+
+**Experimente.** Comece com Mix em 15% para uma base. Toque um acorde, silencie as cordas e ajuste Sala pelo tempo que o som demora a desaparecer.
+
+<br clear="all">
+
+### 14 · Stack — Caixa de alto-falantes
+
+<img align="right" width="155" alt="Stack no Riffbox" src="docs/img/stack.webp">
+
+Simula como uma caixa de guitarra colore o som. Ajuda a dar corpo aos graves e a suavizar os agudos ásperos da distorção quando você usa fones.
+
+- **Corpo** ajusta a ressonância dos graves.
+- **Agudos** abre ou fecha o brilho da caixa.
+- **Médios** destaca ou recua a região de definição das notas.
+
+**Experimente.** Ligue pela chave no alto à direita. Com fone, comece com CAB ligado. Ao usar um cubo de guitarra, compare com CAB desligado, pois o alto-falante real já colore o som.
+
+<br clear="all">
+
+<!-- /modulos -->
+
+## Salvar um timbre
+
+1. Escolha um setup de fábrica e faça suas alterações. O **asterisco** ao lado do nome indica mudanças ainda não salvas.
+2. Toque em **Salvar**, escreva um nome como *Blues da ponte* e confirme. Escolha um nome diferente dos oito de fábrica.
+3. Para recuperar o timbre, toque no visor superior e selecione o nome na lista. O app também guarda a ordem dos pedais, o ganho de entrada e o volume geral. **Abaixe o volume antes de trocar de setup.**
+
+Para atualizar uma cópia pessoal, salve com o mesmo nome e confirme a substituição. Para excluir, mantenha o nome pressionado na lista e confirme. Os setups ficam no celular. Desinstalar o app pode apagá-los.
+
+**Experiência de um minuto.** Comece com *Fuzz de garagem*, toque um riff e abra **Ordem**. Mova o Phaser para depois do pré. Na primeira posição, o pré distorce a varredura do Phaser. Na segunda, o Phaser movimenta o som já distorcido. Salve a versão que preferir com outro nome.
+
+## Resolver problemas
+
+| O que aconteceu | O que fazer |
+| --- | --- |
+| Apitou ou o áudio parou com um aviso de proteção | Toque em **Parar**, retire os fones e baixe o volume físico. Verifique os cabos com o áudio desligado. Reduza o ganho e a quantidade de distorções simultâneas. Se voltar a apitar, interrompa o uso. |
+| O app pede uma interface | Verifique se o Android reconhece a entrada e a saída da mesma interface. Em **Áudio**, a indicação **P2 / TRRS** identifica a conexão de fone com microfone. |
+| As barras não se movem | Confira o volume da guitarra, o cabo e a permissão de microfone. Se a interface USB usa a entrada direita, marque **Canal direito** em **Áudio** e toque em **Aplicar**. |
+| As barras se movem, mas não há som | Confira a saída do iRig, a chave FX, o controle **VOL** e o volume físico. Experimente **Direto • sem efeitos** com o volume baixo. |
+| Aparece **PICO!** | Reduza o nível de entrada na interface, se ela tiver esse ajuste. |
+| O som chega atrasado | Em **Áudio**, comece em **Rápido**. Tente **Mínimo** e toque em **Aplicar**. O valor em milissegundos exibido ali representa só uma parte do atraso. |
+| O som estala ou falha | Volte para **Rápido** ou escolha **Estável**. Aplique a mudança com volume baixo. |
+| O final da nota some cedo | Reduza o Limiar do Hush. No P2, a proteção também pode reduzir a sustentação e encurtar os ecos. |
+
+A proteção do P2 pode interromper um som agudo contínuo e forte. Ela não detecta todos os tipos de retorno. Consulte também os [cuidados com fones no manual do iRig 2](https://www.markertek.com/Attachments/Manuals/IKMultimedia/142930-Manual.pdf#page=7).
+
+Se precisar de ajuda, [relate o problema](https://github.com/xandroalmeida/riffbox/issues/new) com o modelo do celular, a interface, o setup e o que aconteceu. Não é preciso provocar o apito de novo.
