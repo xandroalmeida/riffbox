@@ -4,7 +4,9 @@ cd "$(dirname "$0")/.."
 mkdir -p build/test
 export JAVA_HOME="${JAVA_HOME_17:-$(/usr/libexec/java_home -v 17)}"
 export PATH="$JAVA_HOME/bin:$PATH"
-javac -encoding UTF-8 -d build/test app/src/main/java/br/com/riffbox/Patch.java tests/PatchTest.java
+javac -encoding UTF-8 -d build/test app/src/main/java/br/com/riffbox/{Patch,PitchDetector,PitchTracker}.java tests/{PatchTest,TunerTest,TunerDecayTest}.java
+java -ea -cp build/test br.com.riffbox.TunerTest
+java -ea -cp build/test br.com.riffbox.TunerDecayTest
 java -ea -cp build/test br.com.riffbox.PatchTest > build/test/presets.txt
 clang++ -O3 -std=c++17 tests/presets.cpp -o build/test/presets
 build/test/presets < build/test/presets.txt

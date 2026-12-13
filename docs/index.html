@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riffbox — Pedaleira de guitarra para Android</title>
-<meta name="description" content="Ouça oito timbres de rock e blues. Conheça os 14 módulos da pedaleira Riffbox, conecte a guitarra ao iRig e crie seus próprios setups no Android.">
+<title>Riffbox — Pedaleira e afinador de guitarra para Android</title>
+<meta name="description" content="Afine a guitarra com o microfone do Android ou com o iRig. Ouça oito timbres de rock e blues e explore os 14 módulos da pedaleira Riffbox.">
 <meta name="theme-color" content="#181817">
 <meta property="og:image" content="https://xandroalmeida.github.io/riffbox/img/riffbox.webp">
 <link rel="icon" href="icon.svg">
@@ -16,18 +16,18 @@
 <header class="metal">
   <nav class="wrap" aria-label="Navegação principal">
     <a class="brand" href="#inicio"><img src="icon.svg" alt="" width="29" height="29">Riffbox</a>
-    <a href="#timbres">Timbres</a><a href="#pedais">Efeitos</a><a class="optional" href="#ligar">Como tocar</a>
-    <a href="https://github.com/xandroalmeida/riffbox#readme">Manual ↗</a>
+    <a href="#timbres">Timbres</a><a href="#pedais">Efeitos</a><a href="#afinador">Afinador</a><a class="optional" href="#ligar">Como tocar</a>
+    <a class="optional" href="https://github.com/xandroalmeida/riffbox#readme">Manual ↗</a>
   </nav>
 </header>
 <main id="inicio">
   <section class="hero cloth">
     <div class="wrap intro">
       <div class="pitch">
-        <div class="eyebrow"><i class="lamp"></i> Android 9+ &nbsp; / &nbsp; Versão de teste 1.3</div>
+        <div class="eyebrow"><i class="lamp"></i> Android 9+ &nbsp; / &nbsp; Versão de teste 1.4</div>
         <h1>Riffbox</h1>
         <h2>Rock e blues no seu celular.</h2>
-        <p>Conecte a guitarra ao iRig e monte sua pedaleira com 14 módulos, do fuzz ao pré valvulado. Toque com fone ou cubo, mesmo sem internet.</p>
+        <p>Afine a guitarra com o microfone do celular. Conecte o iRig para tocar com 14 módulos, do fuzz ao pré valvulado. Tudo funciona sem internet.</p>
         <div class="cta"><a class="key ivory" href="#baixar">Baixar para Android ↓</a><a class="key" href="#timbres">▶ &nbsp;Ouvir timbres</a></div>
       </div>
       <div class="rig" aria-label="Pré valvulado Hot Glass e pedais Woolly, Green Fire e Pacific" role="img">
@@ -82,8 +82,36 @@
     </div>
   </section>
 
+  <section class="wrap block" id="afinador">
+    <div class="tuning">
+      <div>
+        <div class="eyebrow">03 &nbsp; / &nbsp; Afinador cromático</div>
+        <h2>Afine sem ligar o cabo.</h2>
+        <p>No Riffbox, toque em <strong>Afinar</strong>. A escuta começa na hora. Escolha o microfone do celular ou o iRig. A saída fica muda e o microfone ajusta o ganho à medida que a corda perde volume.</p>
+        <p>Toque uma corda por vez e confira a nota. Se o ponteiro ficar à esquerda, aperte um pouco a corda. À direita, solte. Quando a nota ficar verde, passe para a próxima.</p>
+        <p><strong>Experimente aqui.</strong> Escolha uma corda e arraste o controle até o centro. A simulação usa a afinação padrão e dispensa o microfone.</p>
+        <a class="link" href="https://github.com/xandroalmeida/riffbox#afinador">Ver o guia de afinação ↗</a>
+      </div>
+      <div class="deck metal tuner">
+        <div class="eyebrow"><i class="lamp"></i>Simulação &nbsp; / &nbsp; Lá 440 Hz</div>
+        <svg viewBox="0 0 340 148" aria-hidden="true">
+          <image href="img/escala.webp" width="340" height="148"/>
+          <g id="needle" transform="rotate(-15 170 164)">
+            <path d="M173 18V124" stroke="#42231155" stroke-width="3"/>
+            <path d="M170 14V124" stroke="#a01b10" stroke-width="2"/>
+            <path d="M170 73V124" stroke="#211c17" stroke-width="4"/>
+          </g>
+        </svg>
+        <output class="display" for="deviation"><b id="pitch">E2</b><span><span id="frequency">Mi · 81,7 Hz</span><br><span id="direction">−15 cents · Aperte</span></span></output>
+        <div id="strings" role="group" aria-label="Cordas da mais grave à mais aguda"></div>
+        <label for="deviation">Ajuste a afinação da corda</label>
+        <input type="range" id="deviation" min="-50" max="50" value="-15" step="1">
+      </div>
+    </div>
+  </section>
+
   <section class="wrap block" id="ligar">
-    <div class="eyebrow">03 &nbsp; / &nbsp; Primeiros passos</div>
+    <div class="eyebrow">04 &nbsp; / &nbsp; Primeiros passos</div>
     <h2>Da guitarra ao fone.</h2>
     <ol class="steps">
       <li><h3>Conecte o iRig</h3><p>Com o áudio parado, ligue a guitarra à entrada e o fone ou cubo à saída do iRig. Plugue a interface no celular. Se houver seletor, escolha FX.</p></li>
@@ -94,13 +122,14 @@
   </section>
   <section class="wrap" id="baixar">
     <div class="download metal">
-      <div><div class="eyebrow"><i class="lamp"></i> Riffbox 1.3 &nbsp; / &nbsp; Teste</div>
+      <div><div class="eyebrow"><i class="lamp"></i> Riffbox 1.4 &nbsp; / &nbsp; Teste</div>
         <h2>Baixar para Android</h2>
-        <p>Android 9 ou superior e interface com entrada e saída de áudio por cabo. Abra o APK no celular e toque em Instalar. Esta versão tem assinatura local de desenvolvimento.</p>
+        <p>Use o afinador com o microfone do celular. Para tocar com efeitos, conecte uma interface com entrada e saída por cabo, como o iRig.</p>
+        <p>Requer Android 9 ou superior. Abra o APK e toque em Instalar ou Atualizar. Esta versão tem assinatura local de desenvolvimento.</p>
         <p><strong>Atenção ao volume.</strong> A proteção contra microfonia no P2 foi testada em simulação. Ainda pode ocorrer um apito com fones. Se acontecer, toque em Parar, retire os fones e reduza o volume físico.</p>
       </div>
-      <div class="get"><a class="key ivory" href="https://github.com/xandroalmeida/riffbox/releases/download/v1.3/Riffbox.apk">Baixar APK · 16,7 MB ↓</a>
-        <a class="link" href="https://github.com/xandroalmeida/riffbox/releases/tag/v1.3">Notas desta versão ↗</a></div>
+      <div class="get"><a class="key ivory" href="https://github.com/xandroalmeida/riffbox/releases/download/v1.4/Riffbox.apk">Baixar APK · 16,7 MB ↓</a>
+        <a class="link" href="https://github.com/xandroalmeida/riffbox/releases/tag/v1.4">Notas desta versão ↗</a></div>
     </div>
   </section>
 </main>

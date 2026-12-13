@@ -2,6 +2,14 @@
 
 [Voltar ao manual do músico](../README.md)
 
+## Afinador da versão 1.4
+
+O botão **Afinar** interrompe o AAudio e abre apenas a entrada em `TunerInput.java` por meio de `AudioRecord`. O app solicita o microfone interno ou a interface selecionada e confere a [rota efetiva do Android](https://developer.android.com/reference/android/media/AudioRouting#getRoutedDevice()) antes de analisar cada bloco. Ao trocar de entrada no painel, a nova captura aguarda a liberação da anterior. Uma mudança inesperada de rota interrompe a análise. Fechar a tela encerra a captura e mantém o áudio dos pedais desligado.
+
+`PitchDetector.java` filtra o sinal, reduz a taxa por um fator de quatro e procura picos da função de diferença quadrática normalizada a cada 32 ms. A janela usa 96 ms no iRig e até 160 ms no microfone. No microfone, o filtro de graves e o ganho automático limitado a 64× atuam só na análise. A detecção exige periodicidade mais forte para adquirir uma nota do que para seguir sua queda de volume. O ganho digital também amplifica ruído e não recupera detalhes ausentes na entrada.
+
+`PitchTracker.java` suaviza o desvio em semitons, confirma as trocas de corda e conserva a estimativa por até 320 ms sem sinal válido. O ponteiro usa uma constante de tempo de 125 ms. A indicação verde aceita desvios arredondados de até três cents. `tests/TunerTest.java` e `tests/TunerDecayTest.java` testam notas sintetizadas, ataques fracos, decaimento, oscilações, ruído, silêncio e canal direito em 44,1 e 48 kHz. A precisão com cordas reais e o roteamento físico exigem testes no aparelho.
+
 ## Proteção de retorno da versão 1.3
 
 A proteção entra automaticamente quando o Android identifica o conector P2 com microfone (TRRS). Confira a identificação em **Áudio**. Se ocorreu um apito, mantenha os fones fora dos ouvidos e o volume físico no mínimo na primeira verificação. Pare o áudio antes de conectar ou remover os cabos. O [manual do iRig 2, página 7](https://www.markertek.com/Attachments/Manuals/IKMultimedia/142930-Manual.pdf#page=7) também alerta para a possibilidade de realimentação com fones.

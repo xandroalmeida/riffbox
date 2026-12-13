@@ -10,7 +10,7 @@ fi
 adb -d shell am start -W -n br.com.riffbox/.MainActivity
 in_app(){
     adb -d shell dumpsys activity activities | grep 'ResumedActivity.*br.com.riffbox' >/dev/null
-    adb -d shell dumpsys window | grep -E 'mCurrentFocus=.*(br.com.riffbox/br.com.riffbox.MainActivity|Áudio|Setups|Ordem do sinal|STACK|HOT GLASS|HUSH|SQUEEZE|VOODOO|WOOLLY|GREEN FIRE|RIOT|ORBIT|JET STREAM|PACIFIC|PULSE|TAPE ECHO|CATHEDRAL)\}'
+    adb -d shell dumpsys window | grep -E 'mCurrentFocus=.*(br.com.riffbox/br.com.riffbox.MainActivity|Áudio|Afinador|Setups|Ordem do sinal|STACK|HOT GLASS|HUSH|SQUEEZE|VOODOO|WOOLLY|GREEN FIRE|RIOT|ORBIT|JET STREAM|PACIFIC|PULSE|TAPE ECHO|CATHEDRAL)\}'
 }
 photo(){
     sleep 0.6
@@ -31,6 +31,7 @@ screen(){
     sleep 0.45
 }
 screen audio 620 1475
+# Abrir o afinador agora ativa o microfone. Não abrir no teste de navegação.
 screen library 200 215
 screen chain 610 1240
 screen effect 240 1240

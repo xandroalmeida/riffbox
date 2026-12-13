@@ -83,3 +83,32 @@ el('stage').addEventListener('pointerup',e=>{
     start=null;
 });
 show(3);
+
+// Standard tuning, sixth to first string. This demo never requests microphone access.
+const strings=[['E2','Mi',40],['A2','Lá',45],['D3','Ré',50],['G3','Sol',55],['B3','Si',59],['E4','Mi',64]];
+let stringIndex=0;
+function tune(){
+    const [name,label,midi]=strings[stringIndex];
+    const cents=el('deviation').valueAsNumber;
+    const hz=440*2**((midi-69+cents/100)/12);
+    const tuned=Math.abs(cents)<=3;
+    const action=tuned?'Afinada':cents<0?'Aperte':'Solte';
+    const text=(cents>0?'+':'')+cents+(Math.abs(cents)===1?' cent':' cents');
+    el('needle').setAttribute('transform','rotate('+cents+' 170 164)');
+    el('pitch').textContent=name;
+    el('pitch').classList.toggle('tuned',tuned);
+    el('frequency').textContent=label+' · '+hz.toFixed(1).replace('.',',')+' Hz';
+    el('direction').textContent=text+' · '+action;
+    el('deviation').setAttribute('aria-valuetext',text+', '+action);
+    selectButtons('strings',stringIndex);
+}
+strings.forEach(([name,label],i)=>{
+    const button=document.createElement('button');
+    button.className='key';
+    button.textContent=name;
+    button.setAttribute('aria-label',(6-i)+'ª corda, '+label+' '+name);
+    button.onclick=()=>{stringIndex=i;tune();};
+    el('strings').append(button);
+});
+el('deviation').oninput=tune;
+tune();

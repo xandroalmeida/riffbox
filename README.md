@@ -1,12 +1,12 @@
 # Riffbox
 
-**Sua pedaleira de rock e blues para Android.** Conecte a guitarra ao iRig, escolha um dos oito timbres prontos e ajuste os 14 módulos com o dedo. Dá para tocar com fones ou com um cubo de guitarra. O app funciona sem internet.
+**Pedaleira e afinador para Android.** Afine a guitarra com o microfone do celular. Para tocar com efeitos, conecte o iRig, escolha um dos oito timbres de rock e blues e ajuste os 14 módulos com o dedo. O app funciona sem internet.
 
-[Ouvir os oito timbres](https://xandroalmeida.github.io/riffbox/#timbres) · [Baixar o APK 1.3 para teste](https://github.com/xandroalmeida/riffbox/releases/download/v1.3/Riffbox.apk) · [Ver a versão no GitHub](https://github.com/xandroalmeida/riffbox/releases/tag/v1.3)
+[Ouvir os oito timbres](https://xandroalmeida.github.io/riffbox/#timbres) · [Baixar o APK 1.4 para teste](https://github.com/xandroalmeida/riffbox/releases/download/v1.4/Riffbox.apk) · [Ver a versão no GitHub](https://github.com/xandroalmeida/riffbox/releases/tag/v1.4)
 
 ![Pedais do Riffbox conectados em série, com o pré Hot Glass no centro](docs/img/riffbox.webp)
 
-[Primeiros passos](#primeiros-passos) · [Controles](#controles) · [Timbres prontos](#timbres-prontos) · [Guia dos efeitos](#guia-dos-efeitos) · [Salvar um timbre](#salvar-um-timbre) · [Resolver problemas](#resolver-problemas)
+[Primeiros passos](#primeiros-passos) · [Afinador](#afinador) · [Controles](#controles) · [Timbres prontos](#timbres-prontos) · [Guia dos efeitos](#guia-dos-efeitos) · [Salvar um timbre](#salvar-um-timbre) · [Resolver problemas](#resolver-problemas)
 
 ## Primeiros passos
 
@@ -15,9 +15,11 @@
 
 ### 1. Instale no celular
 
-Você precisa de Android 9 ou mais recente, uma guitarra, um cabo de instrumento e uma interface com entrada e saída, como o iRig. A versão 1.3 é de teste e usa uma assinatura local de desenvolvimento.
+Você precisa de Android 9 ou mais recente. A versão 1.4 é de teste e usa uma assinatura local de desenvolvimento.
 
-Abra o [arquivo Riffbox.apk](https://github.com/xandroalmeida/riffbox/releases/download/v1.3/Riffbox.apk) no celular e toque em **Instalar**. Use o arquivo da página oficial deste projeto. Se já tiver o Riffbox, escolha atualizar para conservar os timbres salvos.
+Abra o [arquivo Riffbox.apk](https://github.com/xandroalmeida/riffbox/releases/download/v1.4/Riffbox.apk) no celular e toque em **Instalar**. Use o arquivo da página oficial deste projeto. Se já tiver o Riffbox, escolha atualizar para conservar os timbres salvos.
+
+Quer só [afinar a guitarra](#afinador)? Pode pular a ligação dos cabos. Para usar os efeitos, você precisa de um cabo de instrumento e uma interface com entrada e saída, como o iRig.
 
 ### 2. Ligue os cabos
 
@@ -32,6 +34,30 @@ O Riffbox usa a interface com fio. O alto-falante interno e os fones Bluetooth n
 Escolha **Chicago Blues** no visor superior. Toque em **Ligar** e permita o acesso ao microfone. Essa permissão recebe o sinal da guitarra. O Riffbox não grava o áudio nem o envia pela internet.
 
 Toque uma corda e observe as barras acima do visor. Suba o volume físico aos poucos. Com fones, deixe **CAB** ligado para começar. Com um cubo, experimente desligar **CAB** e usar o canal limpo do amplificador.
+
+## Afinador
+
+**Novo na versão 1.4.** Dá para afinar só com o celular, sem iRig, fones ou amplificador.
+
+1. Toque em **Afinar** ao lado de **Salvar**. Permita o uso do microfone se o Android pedir. A escuta começa ao abrir o afinador. A pedaleira desliga a saída e mantém seu timbre.
+2. Para afinar sem cabo, escolha **Microfone** e aproxime o celular das cordas. O ganho se ajusta automaticamente enquanto o som diminui. Se preferir usar o cabo da guitarra, escolha **iRig**.
+3. Toque uma corda solta por vez e abafe as outras. Espere o ponteiro se estabilizar após a palhetada. Se a corda parar de vibrar, a última leitura fica visível por um instante.
+4. Confira se a nota no visor é a da corda desejada. Para a afinação padrão, siga a sequência abaixo da corda mais grossa para a mais fina.
+
+| Corda | 6ª | 5ª | 4ª | 3ª | 2ª | 1ª |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nota | Mi grave | Lá | Ré | Sol | Si | Mi agudo |
+| Visor | E2 | A2 | D3 | G3 | B3 | E4 |
+
+O afinador é cromático e mostra a nota mais próxima. Confira primeiro o nome e o número da nota. Se a sexta corda mostrar **D2** (Ré), por exemplo, ainda falta subir até **E2** (Mi), mesmo que o Ré esteja afinado.
+
+<img src="docs/img/afinador.webp" width="460" alt="Ponteiro do Riffbox 15 cents à esquerda do centro. A nota está um pouco baixa.">
+
+Quando aparecer a nota desejada, siga o ponteiro. À esquerda, **Aperte** a corda aos poucos para subir o som. À direita, **Solte** para baixar. No centro, a nota fica verde e o visor indica **Afinada**. A referência é o Lá de 440 Hz.
+
+[Experimente o ponteiro na demonstração interativa](https://xandroalmeida.github.io/riffbox/#afinador)
+
+Se o celular bloquear o microfone interno com o iRig conectado, desconecte o iRig e toque em **Microfone** de novo. Toque em **Fechar** para encerrar a escuta. Para voltar aos efeitos, conecte a interface e toque em **Ligar**.
 
 ## Controles
 

@@ -32,6 +32,8 @@ public final class MainActivity extends Activity {
     HorizontalScrollView scroll;
     SeekBar master;
     Rack meter;
+    TunerDialog tuner;
+    TunerInput tunerInput;
     final Handler handler=new Handler(Looper.getMainLooper());
     final Runnable persist=()->saveSession();
     final Runnable monitor=new Runnable(){
@@ -150,8 +152,15 @@ public final class MainActivity extends Activity {
         setup=button("",WHITE,16,v->library());setup.setGravity(Gravity.CENTER_VERTICAL);
         amber(setup);setup.setBackground(new Rack(this,Part.DISPLAY));
         setup.setPadding(dp(14),0,dp(9),0);setup.setLetterSpacing(0);
+        setup.setHorizontallyScrolling(false);
+        setup.setAutoSizeTextTypeUniformWithConfiguration(11,16,1,android.util.TypedValue.COMPLEX_UNIT_SP);
         add(selection,setup,0,55,1);
         add(selection,new View(this),5,1,0);
+        add(selection,button("AFINAR",ORANGE,14,v->{
+            if(running) stopAudio();
+            tuner=new TunerDialog(this);
+            tuner.show();
+        }),78,50,0);
         TextView save=button("SALVAR",WHITE,14,v->saveDialog());ivory(save);
         add(selection,save,82,50,0);
         add(root,selection,-1,61,0);
@@ -451,11 +460,16 @@ public final class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] result){
         super.onRequestPermissionsResult(request,permissions,result);
+        if(request==TunerDialog.PERMISSION){
+            if(tuner!=null) tuner.permission(result.length>0 && result[0]==PackageManager.PERMISSION_GRANTED);
+            return;
+        }
         if(request!=10) return;
         if(result.length>0 && result[0]==PackageManager.PERMISSION_GRANTED && visible) startAudio();
         else message("Permita o acesso ao microfone para usar a entrada do iRig.");
     }
     void startAudio(){
+        if(tuner!=null || tunerInput!=null){message("Espere o afinador fechar e toque em Ligar.");return;}
         AudioDeviceInfo[] p=pair();
         if(p==null || running) return;
         inID=p[0].getId();outID=p[1].getId();
@@ -519,12 +533,13 @@ public final class MainActivity extends Activity {
         }).setNeutralButton("Ajuda",(d,w)->help()).show();
     }
     void help(){
-        dialog("Como tocar").setMessage("Conecte a guitarra e o fone ou cubo ao iRig. Abaixe o volume físico antes de tocar em Ligar. O Android pede acesso ao microfone para receber a guitarra. O app não grava o som.\n\nDeslize para trocar de pedal. Arraste os botões na vertical. Toque na chave, no LED ou no apoio de borracha para ligar o efeito. No Wah, arraste o apoio para variar a abertura. No Hot Glass, toque em POWER. No Stack, a chave fica no alto à direita, ao lado dos controles. Toque no nome do efeito abaixo do pedal para ajustar com precisão.\n\nToque nas miniaturas para saltar entre pedais ou segure para ligar e desligar. Em Ordem, o primeiro recebe a guitarra. Para usar um cubo real, experimente desligar o CAB.\n\nEscolha um setup pelo nome no topo. Use Salvar para guardar outro timbre. Segure um setup pessoal na lista para excluí-lo.")
+        dialog("Como tocar").setMessage("Conecte a guitarra e o fone ou cubo ao iRig. Abaixe o volume físico antes de tocar em Ligar. O Android pede acesso ao microfone para receber a guitarra. O app não grava o som.\n\nPara afinar sem o iRig, toque em Afinar e escolha Microfone. A escuta começa ao abrir e termina ao fechar. Toque uma corda de cada vez. A saída fica desligada até você tocar em Ligar.\n\nDeslize para trocar de pedal. Arraste os botões na vertical. Toque na chave, no LED ou no apoio de borracha para ligar o efeito. No Wah, arraste o apoio para variar a abertura. No Hot Glass, toque em POWER. No Stack, a chave fica no alto à direita, ao lado dos controles. Toque no nome do efeito abaixo do pedal para ajustar com precisão.\n\nToque nas miniaturas para saltar entre pedais ou segure para ligar e desligar. Em Ordem, o primeiro recebe a guitarra. Para usar um cubo real, experimente desligar o CAB.\n\nEscolha um setup pelo nome no topo. Use Salvar para guardar outro timbre. Segure um setup pessoal na lista para excluí-lo.")
             .setPositiveButton("Entendi",null).show();
     }
     @Override protected void onStart(){super.onStart();visible=true;}
     @Override protected void onStop(){
         visible=false;handler.removeCallbacks(persist);saveSession();
+        if(tuner!=null) tuner.dismiss();
         if(running) stopAudio();super.onStop();
     }
     @Override protected void onDestroy(){

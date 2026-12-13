@@ -7,6 +7,16 @@ import android.graphics.*;
 final class ManualArt {
     static final String[] names={"hush","squeeze","voodoo","woolly","green-fire","riot","hot-glass","stack","orbit","jet-stream","pacific","pulse","tape-echo","cathedral"};
     static void export(PedalArt art) throws IOException {
+        MeterArt meter=new MeterArt();
+        for(int angle:new int[]{-15,180}){
+            // The web demo draws its own movable needle over the blank dial.
+            Bitmap face=Bitmap.createBitmap(1020,444,Bitmap.Config.ARGB_8888);
+            Canvas dial=new Canvas(face);
+            dial.scale(3,3);
+            meter.render(dial,angle);
+            write(face,angle==180?"escala":"afinador");
+            face.recycle();
+        }
         Patch patch=Patch.factory(0);
         for(int id=0;id<Patch.N;id++){
             patch.v[id*4]=1;

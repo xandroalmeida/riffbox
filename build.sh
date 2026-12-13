@@ -14,7 +14,7 @@ rm -rf "$out"
 mkdir -p "$out"/{java,classes,dex}
 "$bt/aapt2" compile --dir "$src/res" -o "$out/res.zip"
 sed 's/<manifest /<manifest package="br.com.riffbox" /' "$src/AndroidManifest.xml" > "$out/AndroidManifest.xml"
-"$bt/aapt2" link -I "$platform" --manifest "$out/AndroidManifest.xml" --java "$out/java" --min-sdk-version 28 --target-sdk-version 35 --version-code 4 --version-name 1.3 -o "$out/app.apk" "$out/res.zip"
+"$bt/aapt2" link -I "$platform" --manifest "$out/AndroidManifest.xml" --java "$out/java" --min-sdk-version 28 --target-sdk-version 35 --version-code 5 --version-name 1.4 -o "$out/app.apk" "$out/res.zip"
 javac -encoding UTF-8 --release 11 -cp "$platform" -d "$out/classes" "$src"/java/br/com/riffbox/*.java "$out"/java/br/com/riffbox/R.java
 jar cf "$out/classes.jar" -C "$out/classes" .
 "$bt/d8" --lib "$platform" --min-api 28 --output "$out/dex" "$out/classes.jar"

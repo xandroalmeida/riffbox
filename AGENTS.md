@@ -11,12 +11,14 @@ Escreva em português do Brasil. O `README.md` é o manual de quem toca. Expliqu
 - `app/src/main/cpp/board.hpp` implementa os efeitos e a ordem do sinal. `audio.cpp` liga o processamento ao AAudio e recebe os ajustes do Java. `feedback.hpp` trata o retorno em P2.
 - Em `app/src/main/java/br/com/riffbox/`, `Patch.java` define os identificadores, valores, presets e formato salvo. `Native.java` declara os métodos JNI. `MainActivity.java` controla rotas de áudio, permissões, menus e armazenamento.
 - `PedalArt.java` desenha carcaças e controles. `PedalView.java` trata gestos. `Rack.java` desenha painel, chaves, medidores e faders. As imagens estão em `app/src/main/res/drawable-nodpi/`.
+- `TunerDialog.java` e `TunerMeter.java` exibem o afinador. `TunerInput.java` controla a captura, `PitchDetector.java` estima a frequência e `PitchTracker.java` estabiliza a leitura.
 - `docs/` é o site público do GitHub Pages, servido diretamente da branch `main`. Use caminhos relativos para que os recursos funcionem sob `/riffbox/`.
 
 ## Áudio e compatibilidade
 
 - Mantenha a leitura de entrada sem bloqueio no callback de saída. Faça alocações, abertura de dispositivos e preparação de tabelas antes de iniciar o fluxo. Evite locks, logs, espera ativa, arquivos e chamadas ao Java no callback.
 - Preserve a verificação de entrada e saída da interface, o desligamento ao desconectar e a proteção automática em P2. Não faça o áudio retomar sozinho após uma interrupção de proteção. Verifique picos, realimentação e transições ao mudar o ganho ou a cadeia.
+- Abrir o afinador inicia a captura. Mantenha a saída desligada durante a afinação e após fechar. O ganho automático do microfone serve apenas para análise. Teste notas fracas e a troca de cordas com `./tests/run.sh`.
 - A duração do processamento no Mac e o tamanho do buffer de saída não medem a latência da guitarra até o fone. Indique quais testes foram simulados e quais usaram o equipamento real.
 - Os identificadores dos 14 módulos são permanentes. A posição na cadeia é independente do ID. Mantenha o formato de `Patch.v` em sincronia com `riff::Patch` e o JNI. Ao adicionar campos, preveja a leitura de setups antigos, valores padrão e testes de migração. Preserve os ajustes pessoais ao atualizar presets de fábrica.
 - Mantenha a aparência de equipamento físico e as áreas de toque alinhadas. Confira as miniaturas, os estados ligado e desligado e o visor de ajuste. No Stack, a chave e o LED ficam no painel acima dos alto-falantes.
@@ -45,7 +47,7 @@ clang++ -O3 -std=c++17 tests/demos.cpp -o build/test/demos
 build/test/demos < build/test/presets.txt
 ```
 
-Teste a reprodução, pausa, troca de timbres, avanço e retorno nos 14 módulos. Verifique o link do manual e o destino do botão de download.
+Teste a reprodução, pausa, troca de timbres, avanço e retorno nos 14 módulos. Confira as seis cordas e o movimento do ponteiro no simulador do site. Ele funciona sem solicitar acesso ao microfone. Verifique o link do manual e o destino do botão de download.
 
 ## Publicação
 
